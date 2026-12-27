@@ -1,0 +1,224 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ibmdeck}[2026/12/16 v1.0 IBM Design-inspired 16:9 slide theme]
+
+\newcommand{\ibmtheme}{dark}
+\DeclareOption{dark}{\renewcommand{\ibmtheme}{dark}}
+\DeclareOption{light}{\renewcommand{\ibmtheme}{light}}
+\ProcessOptions\relax
+\newcommand{\themelogo}{logo-dark.png}
+
+% XeLaTeX is required for Plex and CJK font support.
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{ragged2e}
+
+% IBM color palette and generic geometric logo assets.
+\definecolor{IBMGray100}{HTML}{161616}
+\definecolor{IBMGray90}{HTML}{262626}
+\definecolor{IBMGray80}{HTML}{393939}
+\definecolor{IBMGray70}{HTML}{525252}
+\definecolor{IBMGray50}{HTML}{8D8D8D}
+\definecolor{IBMGray30}{HTML}{C6C6C6}
+\definecolor{IBMGray20}{HTML}{E0E0E0}
+\definecolor{IBMGray10}{HTML}{F4F4F4}
+\definecolor{IBMBlue60}{HTML}{0F62FE}
+\definecolor{IBMBlue50}{HTML}{4589FF}
+\definecolor{IBMCyan40}{HTML}{33B1FF}
+\definecolor{IBMPurple60}{HTML}{8A3FFC}
+\definecolor{IBMMagenta50}{HTML}{EE538B}
+\definecolor{IBMTeal50}{HTML}{009D9A}
+\definecolor{IBMGreen50}{HTML}{24A148}
+\definecolor{IBMYellow30}{HTML}{F1C21B}
+\definecolor{IBMRed60}{HTML}{DA1E28}
+
+\IfFontExistsTF{IBM Plex Sans}
+  {\setsansfont{IBM Plex Sans}}
+  {\setsansfont{Noto Sans}}
+\IfFontExistsTF{IBM Plex Mono}
+  {\setmonofont{IBM Plex Mono}}
+  {\setmonofont{Noto Sans Mono}}
+\IfFontExistsTF{IBM Plex Sans SC}
+  {\setCJKsansfont{IBM Plex Sans SC}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\setCJKsansfont{Noto Sans CJK SC}}
+    {}}
+\renewcommand{\familydefault}{\sfdefault}
+
+\mode<presentation>
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+% 160 x 90 mm canvas, 8 mm outer margins, 16 columns and 2 mm gutters.
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\newlength{\ibmmargin}
+\newlength{\ibmgutter}
+\newlength{\ibmcolwidth}
+\setlength{\ibmmargin}{8mm}
+\setlength{\ibmgutter}{2mm}
+\setlength{\ibmcolwidth}{\dimexpr(\paperwidth-2\ibmmargin-15\ibmgutter)/16\relax}
+% Width of N columns including the gutters between them: \ibmspan{8}
+\newcommand{\ibmspan}[1]{\dimexpr #1\ibmcolwidth+#1\ibmgutter-\ibmgutter\relax}
+
+\setbeamercolor{normal text}{fg=IBMGray10,bg=IBMGray90}
+\setbeamercolor{structure}{fg=IBMBlue50}
+\setbeamercolor{frametitle}{fg=IBMGray10,bg=}
+\setbeamercolor{framesubtitle}{fg=IBMCyan40}
+\setbeamercolor{title}{fg=IBMGray10}
+\setbeamercolor{subtitle}{fg=IBMGray30}
+\setbeamercolor{author}{fg=IBMGray20}
+\setbeamercolor{institute}{fg=IBMGray30}
+\setbeamercolor{date}{fg=IBMGray50}
+\setbeamercolor{footline}{fg=IBMGray50,bg=}
+\setbeamercolor{itemize item}{fg=IBMBlue50}
+\setbeamercolor{itemize subitem}{fg=IBMCyan40}
+\setbeamercolor{enumerate item}{fg=IBMBlue50}
+\setbeamercolor{block title}{fg=IBMGray10,bg=IBMGray80}
+\setbeamercolor{block body}{fg=IBMGray20,bg=IBMGray80}
+\setbeamercolor{block title alerted}{fg=IBMGray10,bg=IBMRed60}
+\setbeamercolor{block body alerted}{fg=IBMGray20,bg=IBMGray80}
+\setbeamercolor{block title example}{fg=IBMGray10,bg=IBMTeal50}
+\setbeamercolor{block body example}{fg=IBMGray20,bg=IBMGray80}
+\setbeamercolor{caption name}{fg=IBMGray30}
+\setbeamercolor{bibliography item}{fg=IBMBlue50}
+\setbeamercolor{bibliography entry author}{fg=IBMGray20}
+\setbeamercolor{bibliography entry title}{fg=IBMGray30}
+\setbeamercolor{bibliography entry note}{fg=IBMGray50}
+\setbeamercolor{alerted text}{fg=IBMMagenta50}
+
+\setbeamerfont{title}{size=\fontsize{18}{23},series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{10}{14}}
+\setbeamerfont{frametitle}{size=\fontsize{16}{20},series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{8}{10}}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{institute}{size=\footnotesize}
+\setbeamerfont{date}{size=\footnotesize}
+\setbeamerfont{footline}{size=\fontsize{6}{8}}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+
+\setbeamercolor{background canvas}{bg=IBMGray90}
+\colorlet{SlideCaption}{IBMGray50}
+
+\newif\ifibmgrid
+\ibmgridfalse
+\newcommand{\ibmgridon}{\ibmgridtrue}
+\newcommand{\ibmgridoff}{\ibmgridfalse}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[IBMBlue60] ([xshift=8mm,yshift=-0.7mm]current page.north west)
+      rectangle ++(16mm,0.7mm);
+    \ifibmgrid
+      \foreach \i in {0,...,15} {
+        \draw[IBMGray80,line width=0.15pt]
+          ([xshift={\ibmmargin+\i\ibmcolwidth+\i\ibmgutter}]current page.south west)
+          -- ([xshift={\ibmmargin+\i\ibmcolwidth+\i\ibmgutter}]current page.north west);
+      }
+      \draw[IBMGray80,line width=0.15pt]
+        ([xshift={\paperwidth-\ibmmargin}]current page.south west)
+        -- ([xshift={\paperwidth-\ibmmargin}]current page.north west);
+    \fi
+    \node[anchor=south east,inner sep=0pt] at
+      ([xshift=-5mm,yshift=7mm]current page.south east)
+      {\includegraphics[width=10mm]{\themelogo}};
+  \end{tikzpicture}%
+}
+
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace*{5mm}%
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}
+    {\usebeamerfont{frametitle}\insertframetitle\par}
+    \ifx\insertframesubtitle\@empty\else
+      \vspace{1mm}%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \insertframesubtitle\par}
+    \fi
+  \end{beamercolorbox}%
+  \vspace{2mm}%
+}
+\makeatother
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0pt]{footline}
+    \vspace{1mm}
+    \hspace*{8mm}{\usebeamerfont{footline}\insertshorttitle}%
+    \hfill{\usebeamerfont{footline}\insertframenumber\,/\,\inserttotalframenumber}%
+    \hspace*{8mm}
+    \vspace{2.5mm}
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{itemize item}{\textcolor{IBMBlue50}{\rule{1.3mm}{1.3mm}}}
+\setbeamertemplate{itemize subitem}{\textcolor{IBMCyan40}{--}}
+\setbeamertemplate{enumerate item}{\textcolor{IBMBlue50}{\insertenumlabel.}}
+\setlength{\leftmargini}{4mm}
+\setlength{\leftmarginii}{4mm}
+
+% Classic academic title page aligned to twelve grid columns.
+\setbeamertemplate{title page}{%
+  \vspace*{19mm}
+  \begin{minipage}{\ibmspan{14}}
+    {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+     \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \vspace{3mm}
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+    \vspace{7mm}
+    {\color{IBMBlue50}\rule{20mm}{0.6mm}\par}
+    \vspace{6mm}
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+    \vspace{2mm}
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    \vspace{4mm}
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \end{minipage}
+}
+
+\newcommand{\titleframe}{\begin{frame}[plain]\titlepage\end{frame}}
+\newcommand{\ibmaccent}[1]{\textcolor{IBMCyan40}{#1}}
+\newcommand{\gridnote}[1]{{\footnotesize\color{IBMGray50}#1\par}}
+
+% Optional light theme with a matching geometric logo.
+\ifnum\pdfstrcmp{\ibmtheme}{light}=0
+  \renewcommand{\themelogo}{logo-light.png}
+  \setbeamercolor{normal text}{fg=IBMGray100,bg=IBMGray10}
+  \setbeamercolor{background canvas}{bg=IBMGray10}
+  \colorlet{SlideCaption}{IBMGray70}
+  \setbeamercolor{frametitle}{fg=IBMGray100,bg=}
+  \setbeamercolor{framesubtitle}{fg=IBMBlue60}
+  \setbeamercolor{title}{fg=IBMGray100}
+  \setbeamercolor{subtitle}{fg=IBMGray70}
+  \setbeamercolor{author}{fg=IBMGray80}
+  \setbeamercolor{institute}{fg=IBMGray70}
+  \setbeamercolor{date}{fg=IBMGray70}
+  \setbeamercolor{footline}{fg=IBMGray70,bg=}
+  \setbeamercolor{structure}{fg=IBMBlue60}
+  \setbeamercolor{itemize item}{fg=IBMBlue60}
+  \setbeamercolor{itemize subitem}{fg=IBMBlue60}
+  \setbeamercolor{enumerate item}{fg=IBMBlue60}
+  \setbeamercolor{block title}{fg=IBMGray100,bg=IBMGray20}
+  \setbeamercolor{block body}{fg=IBMGray80,bg=IBMGray20}
+  \setbeamercolor{block title example}{fg=IBMGray10,bg=IBMTeal50}
+  \setbeamercolor{block body example}{fg=IBMGray80,bg=IBMGray20}
+  \setbeamercolor{caption name}{fg=IBMGray70}
+  \setbeamercolor{bibliography entry author}{fg=IBMGray80}
+  \setbeamercolor{bibliography entry title}{fg=IBMGray70}
+  \setbeamercolor{bibliography entry note}{fg=IBMGray70}
+  \setbeamertemplate{itemize item}{\textcolor{IBMBlue60}{\rule{1.3mm}{1.3mm}}}
+  \setbeamertemplate{itemize subitem}{\textcolor{IBMBlue60}{--}}
+  \setbeamertemplate{enumerate item}{\textcolor{IBMBlue60}{\insertenumlabel.}}
+  \renewcommand{\ibmaccent}[1]{\textcolor{IBMBlue60}{#1}}
+\fi
+
+\ifnum\pdfstrcmp{\ibmtheme}{light}=0
+  \colorlet{shadecolor}{IBMGray20}
+\else
+  \colorlet{shadecolor}{IBMGray80}
+\fi
+\RequirePackage{pandoc-highlighting}
+
+\mode<all>

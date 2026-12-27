@@ -1,0 +1,321 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{ibmdeck}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\lstdefinestyle{ibmcode}{
+  basicstyle=\ttfamily\scriptsize\color{IBMGray10},
+  backgroundcolor=\color{IBMGray80},
+  keywordstyle=\color{IBMCyan40}\bfseries,
+  commentstyle=\color{IBMGray50}\itshape,
+  stringstyle=\color{IBMGreen50},
+  numberstyle=\tiny\color{IBMGray50},
+  numbers=left,
+  numbersep=7pt,
+  frame=single,
+  rulecolor=\color{IBMGray70},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b
+}
+\lstset{style=ibmcode}
+\lstdefinelanguage{TypeScript}{
+  keywords={interface,export,async,function,await,const,let,if,throw,new,return,type,string,number,boolean},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\title[Reproducible Document Systems]{A Reproducible Approach to\\Structured Document Systems}
+\subtitle{LaTeX Components · Mathematics · Code · Diagrams}
+\author{Dr. Jane Doe \and Dr. John Smith}
+\institute{Document Engineering Laboratory\\Example University}
+\date{Technical Report · December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Foundations}
+
+\begin{frame}{Research context}
+  Scientific documents should connect the claim, the implementation, and the
+  evidence. A shared source format improves review and reproducibility
+  \cite{lamport1994,knuth1984}.
+
+  \begin{block}{Research question}
+    How can text, equations, code, and diagrams remain consistent across an
+    automated publishing pipeline?
+  \end{block}
+
+  \vspace{2mm}
+  \textbf{Design constraints}
+  \begin{itemize}
+    \item Preserve an explicit hierarchy of claims and evidence.
+    \item Use color only to communicate structure and status.
+    \item Keep every artifact reproducible from versioned source.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Typography and structured lists}
+  \begin{minipage}[t]{\ibmspan{7}}
+    \textbf{Text hierarchy}
+    \begin{itemize}
+      \item \textbf{Bold} for key findings
+      \item \emph{Italic} for terminology
+      \item \ibmaccent{Accent color} for emphasis
+      \item \texttt{Monospace} for identifiers
+    \end{itemize}
+  \end{minipage}\hspace{\ibmgutter}%
+  \begin{minipage}[t]{\ibmspan{8}}
+    \textbf{Nested process}
+    \begin{enumerate}
+      \item Parse structured input
+        \begin{enumerate}
+          \item Validate metadata
+          \item Resolve local assets
+        \end{enumerate}
+      \item Compile the document
+      \item Render and verify the output
+    \end{enumerate}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Block semantics}
+  \begin{block}{Definition}
+    A reproducible document is a deterministic function of its source,
+    dependencies, assets, and compiler configuration.
+  \end{block}
+  \begin{exampleblock}{Example}
+    A Markdown table and a native \texttt{tabular} environment can share the
+    same visual tokens without sharing syntax.
+  \end{exampleblock}
+  \begin{alertblock}{Boundary condition}
+    Shell escape is disabled. Source documents cannot invoke arbitrary system
+    commands through TeX.
+  \end{alertblock}
+\end{frame}
+
+\section{Mathematical Model}
+
+\begin{frame}{Objective and constraints}
+  Let $x_i$ be an input sample, $y_i$ its label, and $f_\theta$ a differentiable
+  model. We optimize a regularized empirical objective:
+
+  \begin{equation}
+    \mathcal{L}(\theta)=\frac{1}{N}\sum_{i=1}^{N}
+      \ell(f_\theta(x_i),y_i)+\lambda\lVert\theta\rVert_2^2
+    \label{eq:objective}
+  \end{equation}
+
+  \begin{align}
+    \min_{x}\quad & \frac{1}{2}x^\top Qx+c^\top x \\
+    \text{s.t.}\quad & Ax\leq b,\qquad x\geq 0.
+  \end{align}
+
+  Equation~\ref{eq:objective} balances predictive loss and model complexity.
+\end{frame}
+
+\begin{frame}{Aligned derivations and matrices}
+  \begin{align}
+    \hat{\theta}
+      &=\arg\min_\theta \mathcal{L}(\theta) \\
+      &=\arg\min_\theta
+        \left[\frac{1}{N}\sum_i \ell_i(\theta)
+        +\lambda\theta^\top\theta\right].
+  \end{align}
+  \begin{equation*}
+    A=\begin{bmatrix}
+      1&0&\cdots&0\\
+      0&1&\cdots&0\\
+      \vdots&\vdots&\ddots&\vdots\\
+      a_{n1}&a_{n2}&\cdots&a_{nn}
+    \end{bmatrix},
+    \qquad
+    f(x)=\begin{cases}
+      x^2,&x\geq0,\\
+      -x,&x<0.
+    \end{cases}
+  \end{equation*}
+\end{frame}
+
+\section{Evidence and Implementation}
+
+\begin{frame}{Experimental results}
+  \begin{minipage}[t]{\ibmspan{7}}
+    \textbf{Protocol}
+    \begin{itemize}
+      \item Three random seeds per experiment
+      \item Identical training and validation splits
+      \item Mean and standard deviation reported
+    \end{itemize}
+    \gridnote{Lower latency is better; higher F1 is better.}
+  \end{minipage}\hspace{\ibmgutter}%
+  \begin{minipage}[t]{\ibmspan{8}}
+    \begin{table}
+      \centering
+      \caption{Comparison with baseline methods.}
+      \begin{tabular}{lccc}
+        \toprule
+        Method & Accuracy & F1 & Latency (ms) \\
+        \midrule
+        Baseline & 82.4 & 0.791 & 184 \\
+        Ablation & 85.1 & 0.823 & 126 \\
+        Proposed & \textbf{87.6} & \textbf{0.851} & \textbf{42} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}[fragile]{Code listing: TypeScript}
+\begin{lstlisting}[language=TypeScript,caption={A typed compilation request.}]
+interface CompileRequest {
+  source: string;
+  format: "markdown" | "latex" | "resume";
+  theme: "dark" | "light";
+}
+
+export async function compile(request: CompileRequest) {
+  const response = await fetch("/api/compile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.blob();
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Code listing: Python}
+\begin{lstlisting}[language=Python,caption={Validation with structured results.}]
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Result:
+    pages: int
+    elapsed_ms: float
+
+def validate(source: str, limit: int = 262_144) -> Result:
+    """Validate source size before compilation."""
+    if not source.strip():
+        raise ValueError("Source must not be empty")
+    assert len(source.encode()) <= limit
+    return Result(pages=1, elapsed_ms=42.0)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Architecture with TikZ}
+  \centering
+  \begin{tikzpicture}[
+    >=Latex,
+    node distance=7mm,
+    box/.style={draw=IBMGray70,fill=IBMGray80,text=IBMGray10,
+      minimum height=12mm,text width=28mm,align=center,font=\small},
+    edge/.style={->,thick,draw=IBMBlue50}
+  ]
+    \node[box] (editor) {CodeMirror\\source editor};
+    \node[box,right=of editor] (api) {Express\\REST API};
+    \node[box,right=of api] (pandoc) {Pandoc\\structured AST};
+    \node[box,right=of pandoc] (tex) {XeLaTeX\\PDF engine};
+    \node[box,below=9mm of tex] (pdfjs) {PDF.js\\browser preview};
+    \draw[edge] (editor) -- (api);
+    \draw[edge] (api) -- (pandoc);
+    \draw[edge] (pandoc) -- (tex);
+    \draw[edge] (tex) -- (pdfjs);
+    \draw[edge,dashed] (pdfjs.west) -| (editor.south)
+      node[pos=0.25,below,font=\scriptsize,text=IBMGray50] {iterate};
+  \end{tikzpicture}
+\end{frame}
+
+\section{Visual Layout}
+
+\begin{frame}{Two-column media}
+  \begin{minipage}[t]{\ibmspan{7}}
+    \textbf{Grid-aware composition}
+    \begin{itemize}
+      \item Eight columns for narrative
+      \item Eight columns for media
+      \item Consistent 2 mm gutter
+    \end{itemize}
+  \end{minipage}\hspace{\ibmgutter}%
+  \begin{minipage}[t]{\ibmspan{8}}
+    \centering
+    \includegraphics[width=\linewidth,height=45mm,keepaspectratio]{images/placeholder.png}
+    \par\vspace{1mm}{\footnotesize\color{SlideCaption}Figure 1: Placeholder media.}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Paired figures}
+  \begin{minipage}[t]{\ibmspan{7}}
+    \centering
+    \includegraphics[width=\linewidth,height=43mm,keepaspectratio]{images/placeholder.png}
+    \par{\footnotesize\color{SlideCaption}Baseline pipeline}
+  \end{minipage}\hspace{\ibmgutter}%
+  \begin{minipage}[t]{\ibmspan{7}}
+    \centering
+    \includegraphics[width=\linewidth,height=43mm,keepaspectratio]{images/placeholder-alt.png}
+    \par{\footnotesize\color{SlideCaption}Optimized pipeline}
+  \end{minipage}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion and limitations}
+  \begin{block}{Conclusion}
+    A restrained visual system and a shared document grid keep equations,
+    figures, tables, code, and citations aligned across the presentation.
+  \end{block}
+  \begin{alertblock}{Limitations}
+    Results are illustrative. Replace them with measured data and publish the
+    complete evaluation configuration before drawing conclusions.
+  \end{alertblock}
+  \begin{itemize}
+    \item Release source and configuration when possible.
+    \item Report dataset splits and evaluation conditions.
+    \item Distinguish observed evidence from interpretation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \bibitem{lamport1994}
+      Leslie Lamport.
+      \newblock \emph{LaTeX: A Document Preparation System}.
+      \newblock Addison--Wesley, second edition, 1994.
+    \bibitem{knuth1984}
+      Donald E. Knuth.
+      \newblock \emph{The TeXbook}.
+      \newblock Addison--Wesley, 1984.
+    \bibitem{he2020}
+      Kaiming He et al.
+      \newblock Momentum contrast for unsupervised visual representation learning.
+      \newblock \emph{CVPR}, pages 9729--9738, 2020.
+  \end{thebibliography}
+\end{frame}
+
+\appendix
+\begin{frame}{Appendix: reproducibility checklist}
+  \begin{enumerate}
+    \item Pin compiler and dependency versions.
+    \item Store media with the source document.
+    \item Validate input size and resource limits.
+    \item Record warnings and compilation logs.
+    \item Inspect both light and dark output themes.
+  \end{enumerate}
+  \gridnote{End of the complete native LaTeX example.}
+\end{frame}
+
+\end{document}

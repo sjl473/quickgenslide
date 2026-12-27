@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Generated PDFs and test reports
+output/*
+!output/.gitkeep
+coverage/
+.nyc_output/
+
+# Docker image archives and npm packages
+slide-studio-local.tar.gz
+*.tgz
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Caches
+.cache/
+.npm/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.iml
+
+# Operating systems
+.DS_Store
+Thumbs.db

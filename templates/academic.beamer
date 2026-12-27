@@ -1,0 +1,43 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+$if(theme)$
+\usepackage[$theme$]{ibmdeck}
+$else$
+\usepackage{ibmdeck}
+$endif$
+\usepackage{longtable}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+$if(title)$
+\title[$if(shorttitle)$$shorttitle$$else$$title$$endif$]{$title$}
+$endif$
+$if(subtitle)$
+\subtitle{$subtitle$}
+$endif$
+$if(author)$
+\author{$for(author)$$author$$sep$ \and $endfor$}
+$endif$
+$if(institute)$
+\institute{$institute$}
+$endif$
+$if(date)$
+\date{$date$}
+$else$
+\date{\today}
+$endif$
+
+\begin{document}
+$if(title)$
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+$endif$
+$if(toc)$
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+$endif$
+
+$body$
+
+\end{document}
