@@ -1,13 +1,18 @@
-ARG NODE_IMAGE=node:22-bookworm-slim
+ARG NODE_IMAGE=public.ecr.aws/docker/library/node@sha256:43ec2f95b8038531965a53e6f0ac513eaf732ca2e94684e3f68f8720884201a7
 FROM ${NODE_IMAGE} AS frontend-build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund && npm cache clean --force
+RUN npm ci --no-audit --no-fund \
+      --fetch-retries=5 \
+      --fetch-retry-mintimeout=20000 \
+      --fetch-retry-maxtimeout=120000 \
+    && npm cache clean --force
 COPY index.html vite.config.js ./
 COPY frontend ./frontend
 COPY scripts ./scripts
-RUN npm run build
+RUN npm run build \
+    && npm prune --omit=dev --no-audit --no-fund
 
 FROM ${NODE_IMAGE}
 
@@ -43,7 +48,7 @@ RUN chmod 644 /usr/local/share/fonts/ibm-plex-sc/*.otf && fc-cache -f
 
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=frontend-build /app/node_modules ./node_modules
 
 COPY server.js config.json ./
 COPY src ./src

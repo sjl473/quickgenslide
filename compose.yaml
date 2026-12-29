@@ -1,6 +1,8 @@
 services:
   slide-studio:
-    build: .
+    build:
+      context: .
+      network: host
     image: slide-studio:local
     ports:
       - "3000:3000"
